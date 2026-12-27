@@ -23,10 +23,10 @@ OWNER_EMAIL = "kioskeiro@gmail.com"
 # URL pública de GitHub Pages, sin barra final. Ejemplos:
 #   https://tu-usuario.github.io/checkin
 #   https://tu-usuario.github.io
-PUBLIC_BASE_URL = "https://TU_USUARIO.github.io/TU_REPOSITORIO"
+PUBLIC_BASE_URL = "https://casamugardos.github.io/hospedaje"
 # Orígenes permitidos para llamar a la API (esquema + dominio, sin ruta).
 # Debe incluir el origen real de GitHub Pages.
-ALLOWED_ORIGINS = "https://TU_USUARIO.github.io,http://localhost:8788,http://127.0.0.1:8788"
+ALLOWED_ORIGINS = "https://casamugardos.github.io"
 INVITE_TTL_HOURS = "48"
 ADMIN_SESSION_HOURS = "8"
 # "resend" con onboarding@resend.dev permite empezar sin dominio propio:
