@@ -2,7 +2,7 @@
 
 Implementación lista para desplegar. Sustituye el envío de los datos por WhatsApp por un formulario con enlaces personales de 48 horas, un panel privado para el propietario y un aviso por correo cuando se completa un check-in.
 
-> **Estado:** funcionando de extremo a extremo. Web publicada en GitHub Pages, Worker y base de datos D1 en Cloudflare y aviso por correo con Resend probado y recibido en `kioskeiro@gmail.com`. Falta completar la política de privacidad antes de usar el formulario con clientes reales.
+> **Estado:** funcionando de extremo a extremo. Web publicada en GitHub Pages, Worker y base de datos D1 en Cloudflare, aviso por correo con Resend probado y recibido en `kioskeiro@gmail.com`, y política de privacidad completada con los datos de la titular. Conviene que un asesor legal revise la política antes de darla por definitiva.
 
 ## Estado de este despliegue
 
@@ -10,7 +10,7 @@ Implementación lista para desplegar. Sustituye el envío de los datos por Whats
 - **Repositorio:** <https://github.com/CasaMugardos/hospedaje>.
 - **Worker:** <https://casa-mugardos-checkin.casamugardos.workers.dev>.
 - **Correo:** Resend configurado y aviso real recibido en `kioskeiro@gmail.com`.
-- **Pendiente:** completar y revisar `public/privacidad.html` (datos fiscales del titular y retirada del aviso de borrador).
+- **Pendiente:** revisión legal de `public/privacidad.html` por un asesor.
 
 ## Cómo funciona
 
@@ -59,7 +59,7 @@ Tú ──► GitHub Pages · public/admin.html
 public/                       ← esto es lo único que se publica en GitHub Pages
   index.html                  formulario para el cliente
   admin.html                  panel privado del propietario
-  privacidad.html             borrador de política de privacidad (¡completar!)
+  privacidad.html             política de privacidad
   config.js                   URL pública del Worker (sin secretos)
   assets/                     CSS y JavaScript del formulario y del panel
   images/mugardos-ria.svg     ilustración provisional de portada
@@ -78,16 +78,18 @@ legacy/checkin-original-whatsapp.html   cuestionario original, no se publica
 
 El cuestionario original se conserva en `legacy/` solo como referencia. La versión nueva está en `public/index.html`.
 
-## Antes de publicar: lo que tienes que completar
+## Comprobaciones importantes
 
-1. **Datos legales en `public/privacidad.html`.** Sustituye `[NIF DEL TITULAR]`, `[DOMICILIO COMPLETO DEL ALOJAMIENTO]` y elige el proveedor de correo que uses en el apartado de destinatarios. Hay un aviso amarillo al principio del documento que debes eliminar cuando esté revisado. **No publiques el formulario con datos reales hasta que la política esté completa y revisada.** No es asesoramiento jurídico.
-2. **Clave de acceso del panel, secreto de sesión y clave de cifrado.** Se generan en el paso 4 y se guardan en tu gestor de contraseñas, nunca en el repositorio. Si pierdes o cambias `DATA_ENCRYPTION_KEY` después de tener check-ins, los datos cifrados anteriores dejarán de poder descifrarse.
-3. **Proveedor de correo.** El proyecto usa **Resend** por defecto en modo de prueba sin dominio: la cuenta se crea con `kioskeiro@gmail.com` y los avisos se envían desde `onboarding@resend.dev` a ese mismo correo. Para un negocio en producción es recomendable verificar un dominio propio y usarlo como remitente. También se admite Brevo (ver más abajo).
-4. **URL de GitHub Pages y URL del Worker.** Hay que ponerlas en `worker/wrangler.toml`, `public/config.js` y en la lista de orígenes permitidos. Los pasos lo indican.
+1. **Política de privacidad en `public/privacidad.html`.** Ya está completada con los datos de la titular y los proveedores reales. Conviene que un asesor legal la revise antes de darla por definitiva. No es asesoramiento jurídico.
+2. **Claves del panel y de cifrado.** Ya están generadas y guardadas en Cloudflare y en la copia local de credenciales; no deben guardarse en el repositorio. Si pierdes o cambias `DATA_ENCRYPTION_KEY` después de tener check-ins, los datos cifrados anteriores dejarán de poder descifrarse.
+3. **Proveedor de correo.** Está configurado Resend en modo de prueba sin dominio: la cuenta se creó con `kioskeiro@gmail.com` y los avisos se envían desde `onboarding@resend.dev` a ese mismo correo. Para un negocio en producción es recomendable verificar un dominio propio y usarlo como remitente. También se admite Brevo (ver más abajo).
+4. **URLs.** La URL de GitHub Pages y la del Worker ya están aplicadas en `worker/wrangler.toml`, `public/config.js` y la lista de orígenes permitidos.
 
 En este Windows, si PowerShell se queja de que no puede ejecutar `npm.ps1`, usa `npm.cmd` en lugar de `npm` y `npx.cmd` en lugar de `npx`.
 
 ## Puesta en marcha
+
+Los pasos siguientes documentan cómo recrear el despliegue desde cero. En el despliegue actual ya están aplicados.
 
 ### 1. Crear el repositorio y obtener la URL de GitHub Pages
 
@@ -279,7 +281,7 @@ En un ordenador compartido, pulsa **Cerrar sesión** al terminar. La sesión cad
 - El formulario recoge datos de identidad y contacto (nombre, apellidos, fecha de nacimiento, nacionalidad, sexo, documento, soporte, teléfono y dirección). Están cifrados en la base de datos y solo se descifran al pulsar **Ver datos** en el panel.
 - La web no incluye analítica ni cookies de seguimiento. El panel usa `sessionStorage` solo para mantener la sesión de la pestaña.
 - El correo de aviso se envía al propietario y no incluye los datos del viajero. Aun así, **no pongas nombres ni datos personales en la referencia interna**, porque esa referencia sí aparece en el correo.
-- Debes completar y revisar `public/privacidad.html`, indicar el proveedor de correo real y la información sobre conservación, destinatarios y derechos. Cloudflare y tu proveedor de correo (Resend o Brevo) actúan como encargados del tratamiento; comprueba sus condiciones y, si corresponde, suscribe los contratos de tratamiento de datos.
+- La política de privacidad está completada en `public/privacidad.html`, con el proveedor de correo real y la información sobre conservación, destinatarios y derechos. Conviene que un asesor legal la revise. GitHub, Cloudflare y Resend actúan como encargados del tratamiento; comprueba sus condiciones y, si corresponde, suscribe los contratos de tratamiento de datos.
 - El plazo de conservación debe ajustarse a la normativa aplicable al registro de viajeros. Borra los check-ins que ya no necesites. Para dudas legales concretas, consulta con un asesor.
 
 ## Seguridad: qué está protegido y qué no

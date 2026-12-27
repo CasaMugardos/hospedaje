@@ -171,15 +171,6 @@ button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; curso
 .legal p { margin: 0 0 14px; }
 .legal ul { margin: 0 0 14px; padding-left: 22px; }
 .legal li { margin-bottom: 6px; }
-.legal .draft-note {
-  margin: 0 0 24px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #fff5d9;
-  color: #6b4c00;
-  font-size: 14px;
-  line-height: 1.5;
-}
 .legal .back-link { display: inline-block; margin-top: 24px; font-weight: 700; }
 
 @media (max-width: 576px) {

@@ -474,13 +474,19 @@ async function main() {
       assert.equal(await usedPage.locator("#startButton").isDisabled(), true);
     });
 
-    await step("La página de privacidad carga y muestra el aviso de borrador", async () => {
+    await step("La página de privacidad está completa y publicada", async () => {
       const privacyPage = await context.newPage();
       watchPage(privacyPage, "privacidad");
       await privacyPage.goto(`${PUBLIC_URL}/privacidad.html`, { waitUntil: "networkidle" });
       assert.equal(await privacyPage.locator("h1").innerText(), "Información de privacidad");
-      assert.match(await privacyPage.locator(".draft-note").innerText(), /Borrador pendiente de completar/);
-      assert.match(await privacyPage.locator("body").innerText(), /NIF DEL TITULAR/);
+      const privacyText = await privacyPage.locator("body").innerText();
+      assert.match(privacyText, /Dolores Fernández Carteje/);
+      assert.match(privacyText, /76377839Z/);
+      assert.match(privacyText, /Calle Pixigo, 5-7, 15620 Mugardos, A Coruña/);
+      assert.match(privacyText, /kioskeiro@gmail\.com/);
+      assert.equal(await privacyPage.locator(".draft-note").count(), 0);
+      assert.equal(privacyText.includes("Borrador pendiente de completar"), false);
+      assert.equal(privacyText.includes("["), false);
     });
 
     await step("Sin errores de JavaScript ni incumplimientos de CSP en el navegador", async () => {
