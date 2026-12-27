@@ -2,13 +2,14 @@
 
 Implementación lista para desplegar. Sustituye el envío de los datos por WhatsApp por un formulario con enlaces personales de 48 horas, un panel privado para el propietario y un aviso por correo cuando se completa un check-in.
 
-> **Estado:** probado en local con Worker, D1 y navegador real. La web ya está publicada en GitHub Pages; el Worker de Cloudflare y el envío real de correo están pendientes de configurar.
+> **Estado:** probado en local con Worker, D1 y navegador real. La web está publicada en GitHub Pages y el Worker de Cloudflare ya está desplegado. Falta configurar el envío real de correo con Resend y completar la política de privacidad.
 
 ## Estado de este despliegue
 
-- **Web:** <https://casamugardos.github.io/hospedaje/> (publicada; hasta configurar el Worker mostrará que el formulario no está disponible).
+- **Web:** <https://casamugardos.github.io/hospedaje/>.
 - **Repositorio:** <https://github.com/CasaMugardos/hospedaje>.
-- **Pendiente:** crear D1 y el Worker en Cloudflare, configurar Resend y completar la política de privacidad.
+- **Worker:** <https://casa-mugardos-checkin.casamugardos.workers.dev>.
+- **Pendiente:** configurar Resend, guardar `EMAIL_API_KEY` y completar la política de privacidad.
 
 ## Cómo funciona
 

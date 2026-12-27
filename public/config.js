@@ -14,6 +14,6 @@
   window.CHECKIN_CONFIG = {
     apiBaseUrl: isLocal
       ? "http://127.0.0.1:8787"
-      : "https://REEMPLAZA-CON-TU-WORKER.workers.dev",
+      : "https://casa-mugardos-checkin.casamugardos.workers.dev",
   };
 })();
