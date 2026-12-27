@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light;
+  --ink: #444;
+  --muted: #777;
+  --accent: #ba15ac;
+  --accent-dark: #7a0f70;
+  --line: #eaeaea;
+  --error: #8f1111;
+  --error-bg: #fdeeee;
+  --ok: #22612c;
+  --ok-bg: #eef7ef;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cover {
+  display: block;
+  width: 100%;
+  height: 25vh;
+  min-height: 145px;
+  object-fit: cover;
+  object-position: center 50%;
+  background: #e8ddd0;
+}
+main { width: min(700px, calc(100% - 50px)); margin: 50px auto; }
+.progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.progress-display { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+.progress-track { height: 3px; margin-top: 8px; overflow: hidden; background: var(--line); }
+.progress-bar { display: block; width: 12.5%; height: 100%; background: var(--accent); transition: width .2s ease; }
+.page { display: none; }
+.page.active { display: block; }
+h1 {
+  margin: 0 0 40px;
+  padding-bottom: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+h2 { margin: 0 0 18px; font-size: 24px; font-weight: 600; line-height: 1.25; }
+h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.welcome { margin: 0 0 28px; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.welcome p { margin: 0 0 12px; }
+.welcome p:last-child { margin-bottom: 0; }
+.question { margin: 18px 0 10px; }
+.question-label { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+.required { color: var(--accent); }
+input, select {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255,255,255,.5);
+  box-shadow: rgba(0,0,0,.12) 0 1px 1px, rgba(74,74,74,.16) 0 0 0 1px, rgba(74,74,74,.08) 0 2px 5px;
+  color: var(--ink);
+  font: inherit;
+}
+input::placeholder { color: #bfbfbf; }
+input:focus, select:focus { box-shadow: rgba(202,75,191,.36) 0 0 0 4px, rgba(74,74,74,.16) 0 0 0 1px; }
+input[aria-invalid="true"] { box-shadow: #b20110 0 0 0 2px; }
+input:disabled, select:disabled { opacity: .65; cursor: not-allowed; }
+.field-error, .field-success { min-height: 0; margin-top: 6px; font-size: 13px; }
+.field-error { color: #b20110; }
+.field-success { color: #148120; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sex-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.sex-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+.sex-option input { width: 16px; min-height: 16px; padding: 0; box-shadow: none; accent-color: var(--accent); }
+.section-heading { margin: 30px 0 16px; }
+.submit-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 26px 0 0; }
+.submit-row > div { display: flex; gap: 10px; }
+button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font: 600 15px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #37352f; }
+button:focus-visible { outline: 4px solid rgba(202,75,191,.36); }
+button.secondary { background: #f1f1f1; color: var(--ink); }
+button.secondary:hover { background: #e4e4e4; }
+button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; cursor: not-allowed; }
+.thank-you { font-size: 20px; font-weight: 600; line-height: 1.5; }
+.thank-you p { margin: 0 0 16px; }
+.privacy-note { margin: 20px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.privacy-note a, .consent a, .legal a { color: var(--accent-dark); text-decoration: underline; }
+.privacy-note a:hover, .consent a:hover, .legal a:hover { color: #4d0847; }
+.invite-status {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.invite-status[data-state="ok"] { background: var(--ok-bg); color: var(--ok); }
+.invite-status[data-state="error"] { background: var(--error-bg); color: var(--error); }
+.invite-status[hidden] { display: none; }
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  min-height: 18px;
+  margin-top: 2px;
+  padding: 0;
+  box-shadow: none;
+  accent-color: var(--accent);
+}
+.form-error {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.form-error[hidden], .noscript-note[hidden] { display: none; }
+.noscript-note {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 14px;
+}
+
+/* Página de información de privacidad */
+.legal { font-size: 16px; line-height: 1.65; }
+.legal h1 { margin-bottom: 24px; font-size: 34px; }
+.legal h2 { margin: 30px 0 10px; font-size: 21px; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 22px; }
+.legal li { margin-bottom: 6px; }
+.legal .draft-note {
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff5d9;
+  color: #6b4c00;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.legal .back-link { display: inline-block; margin-top: 24px; font-weight: 700; }
+
+@media (max-width: 576px) {
+  .cover { min-height: 120px; }
+  main { width: min(700px, calc(100% - 50px)); margin: 45px auto 60px; }
+  h1 { margin-bottom: 30px; font-size: 32px; }
+  .welcome { font-size: 18px; }
+  .columns { grid-template-columns: 1fr; gap: 0; }
+  .submit-row { position: sticky; bottom: 0; padding: 10px 0; background: #fff; }
+  .legal h1 { font-size: 29px; }
+}

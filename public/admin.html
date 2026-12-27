@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ec">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel privado de check-in de Casa Mugardos">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://127.0.0.1:8787 http://localhost:8787 https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Panel de check-in · Casa Mugardos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/admin.css">
+  <script src="config.js" defer></script>
+  <script src="assets/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-main">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Casa Mugardos</p>
+        <h1>Panel de check-in</h1>
+      </div>
+      <button class="button secondary small" id="logoutButton" type="button" hidden>Cerrar sesión</button>
+    </header>
+
+    <section class="card login-card" id="loginView" aria-labelledby="loginTitle">
+      <p class="eyebrow">Acceso privado</p>
+      <h2 id="loginTitle">Entrar en el panel</h2>
+      <p class="field-hint">Introduce la clave de acceso del propietario. Solo tú puedes consultar los check-ins recibidos.</p>
+      <form id="loginForm" novalidate>
+        <label class="field-label" for="adminKey">Clave de acceso</label>
+        <input id="adminKey" name="adminKey" type="password" maxlength="4096" autocomplete="current-password" required>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <button class="button" id="loginButton" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <div id="dashboardView" hidden>
+      <div class="notice" id="adminNotice" role="status" aria-live="polite" hidden></div>
+
+      <section class="card" aria-labelledby="createTitle">
+        <p class="eyebrow">Invitaciones</p>
+        <h2 id="createTitle">Nuevo enlace para un cliente</h2>
+        <p class="field-hint">El enlace caduca a las 48 horas y solo puede usarse una vez. La referencia aparece en tu panel y en el aviso por correo: usa un código interno sin nombres ni otros datos personales.</p>
+        <form class="admin-form" id="createInviteForm" novalidate>
+          <div class="grow">
+            <label class="field-label" for="inviteLabel">Referencia interna</label>
+            <input id="inviteLabel" name="label" type="text" maxlength="80" placeholder="Reserva 12 · 24–30 diciembre" autocomplete="off" required>
+          </div>
+          <button class="button" id="createInviteButton" type="submit">Crear enlace de 48 h</button>
+        </form>
+        <p class="form-error" id="createError" role="alert" hidden></p>
+      </section>
+
+      <section class="card invite-result" id="newInvitePanel" aria-labelledby="newInviteTitle" hidden>
+        <p class="eyebrow">Enlace creado</p>
+        <h2 id="newInviteTitle">Listo para enviar por WhatsApp</h2>
+        <p class="field-hint" id="newInviteMeta"></p>
+        <label class="field-label" for="inviteUrl">Enlace personal</label>
+        <div class="link-row">
+          <input id="inviteUrl" type="text" readonly aria-label="Enlace personal del cliente">
+          <button class="button secondary small" id="copyLinkButton" type="button">Copiar enlace</button>
+        </div>
+        <div class="inline-actions">
+          <button class="button secondary small" id="copyMessageButton" type="button">Copiar mensaje de WhatsApp</button>
+          <a class="button secondary small link-button" id="whatsappButton" href="#" target="_blank" rel="noopener noreferrer">Abrir en WhatsApp</a>
+        </div>
+        <p class="field-hint"><strong>Guarda el enlace ahora.</strong> Por seguridad, no se volverá a mostrar. Si lo pierdes, anula la invitación y crea otra.</p>
+      </section>
+
+      <section class="card" aria-labelledby="checkinsTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Recibidos</p>
+            <h2 id="checkinsTitle">Check-ins completados</h2>
+          </div>
+          <button class="button secondary small" id="refreshButton" type="button">Actualizar</button>
+        </div>
+        <p class="field-hint">Los datos personales solo se descargan al pulsar «Ver datos» y no se guardan en este dispositivo.</p>
+        <div class="list" id="checkinsList"><p class="empty">Cargando…</p></div>
+      </section>
+
+      <section class="card" aria-labelledby="invitesTitle">
+        <p class="eyebrow">Historial</p>
+        <h2 id="invitesTitle">Enlaces de invitación</h2>
+        <div class="list" id="invitationsList"><p class="empty">Cargando…</p></div>
+      </section>
+
+      <p class="admin-footer">Los avisos por correo no contienen datos personales. Para eliminar definitivamente un check-in, pulsa «Borrar» en la lista de recibidos.</p>
+    </div>
+  </main>
+</body>
+</html>

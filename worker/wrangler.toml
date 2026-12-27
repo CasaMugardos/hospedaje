@@ -1,0 +1,40 @@
+# Configuración de Cloudflare Worker + D1 para Casa Mugardos.
+# Antes de desplegar, sustituye los valores marcados y crea los secretos
+# indicados en README.md. No escribas secretos en este archivo.
+
+name = "casa-mugardos-checkin"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "casa-mugardos-checkin"
+# Sustituir por el database_id que devuelve: wrangler d1 create casa-mugardos-checkin
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+# Cada 5 minutos reintenta avisos por correo que hayan quedado pendientes.
+crons = ["*/5 * * * *"]
+
+[vars]
+OWNER_EMAIL = "kioskeiro@gmail.com"
+# URL pública de GitHub Pages, sin barra final. Ejemplos:
+#   https://tu-usuario.github.io/checkin
+#   https://tu-usuario.github.io
+PUBLIC_BASE_URL = "https://TU_USUARIO.github.io/TU_REPOSITORIO"
+# Orígenes permitidos para llamar a la API (esquema + dominio, sin ruta).
+# Debe incluir el origen real de GitHub Pages.
+ALLOWED_ORIGINS = "https://TU_USUARIO.github.io,http://localhost:8788,http://127.0.0.1:8788"
+INVITE_TTL_HOURS = "48"
+ADMIN_SESSION_HOURS = "8"
+# "resend" con onboarding@resend.dev permite empezar sin dominio propio:
+# solo entrega en el correo de la cuenta de Resend (kioskeiro@gmail.com).
+# Cuando verifiques un dominio, cambia EMAIL_FROM_ADDRESS a ese remitente.
+# También se admite "brevo" (ver README.md).
+EMAIL_PROVIDER = "resend"
+EMAIL_FROM_NAME = "Casa Mugardos"
+# En Resend test mode solo se puede enviar a kioskeiro@gmail.com.
+# En producción, usa un remitente de un dominio verificado.
+EMAIL_FROM_ADDRESS = "onboarding@resend.dev"

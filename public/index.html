@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Formulario de check-in de Casa Mugardos">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://127.0.0.1:8787 http://localhost:8787 https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Casa Mugardos check-in</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/checkin.css">
+  <script src="config.js" defer></script>
+  <script src="assets/checkin.js" defer></script>
+</head>
+<body>
+  <img class="cover" src="images/mugardos-ria.svg" alt="Ilustración de la ría de Ferrol desde Mugardos">
+  <main>
+    <progress class="progress" id="progress" max="8" value="1" aria-label="Progreso del formulario">Página 1 de 8</progress>
+    <div class="progress-display" aria-hidden="true">
+      <span id="progressText">Página 1 de 8</span>
+      <div class="progress-track"><span class="progress-bar" id="progressBar"></span></div>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">Este formulario necesita JavaScript para funcionar. Actívalo en tu navegador o contacta con el alojamiento.</p>
+    </noscript>
+
+    <section class="page active" id="welcomePage" aria-labelledby="formTitle">
+      <h1 id="formTitle">Casa Mugardos check-in</h1>
+      <div class="welcome">
+        <p>¡Bienvenido/a!😊</p>
+        <p>Para agilizar tu check-in y cumplir con la normativa vigente, por favor completa este formulario. Te llevará menos de 2 minutos.</p>
+        <p>Usaremos tus datos únicamente para gestionar tu estancia y cumplir con el registro obligatorio de viajeros.</p>
+        <p>¿Empezamos?</p>
+      </div>
+
+      <p class="invite-status" id="inviteStatus" role="status" aria-live="polite" data-state="checking">Comprobando el enlace…</p>
+
+      <div class="question">
+        <p class="question-label"><label for="travelerCount">Número total de viajeros <span class="required">*</span></label></p>
+        <select id="travelerCount" required disabled>
+          <option value="">Selecciona una opción</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <label class="consent" for="privacyAccepted">
+        <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required disabled>
+        <span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">información de privacidad</a> y acepto que mis datos se traten para gestionar el check-in.</span>
+      </label>
+
+      <div class="submit-row">
+        <span></span>
+        <button type="button" id="startButton" disabled>Empezar <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="travelerPage" aria-live="polite"></section>
+
+    <section class="page" id="thankYouPage">
+      <div class="thank-you">
+        <p>¡Listo! ✅</p>
+        <p id="thankYouMessage">Hemos recibido tus datos correctamente. El alojamiento ya tiene tu check-in.</p>
+        <p>Nos vemos pronto.</p>
+        <p>Si tienes cualquier duda, escríbeme por WhatsApp o llama al 629774106.</p>
+        <p>¡Buen viaje! 🚗</p>
+      </div>
+      <p class="privacy-note">Tus datos se han enviado mediante una conexión cifrada. El alojamiento recibe un aviso automático sin tus datos personales. Puedes consultar cómo se tratan en la <a href="privacidad.html" target="_blank" rel="noopener">información de privacidad</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "casa-mugardos-checkin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check-in digital para Casa Mugardos: formulario por invitación, panel privado y aviso por correo.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "web:dev": "node scripts/serve-public.mjs",
+    "worker:dev": "wrangler dev --config worker/wrangler.toml --port 8787",
+    "worker:deploy": "wrangler deploy --config worker/wrangler.toml",
+    "db:migrate:local": "wrangler d1 migrations apply casa-mugardos-checkin --local --config worker/wrangler.toml",
+    "db:migrate:remote": "wrangler d1 migrations apply casa-mugardos-checkin --remote --config worker/wrangler.toml",
+    "test": "node tests/email-providers.mjs && node tests/integration.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "wrangler": "4.177.0"
+  }
+}
