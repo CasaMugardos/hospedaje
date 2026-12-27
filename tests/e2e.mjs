@@ -372,8 +372,8 @@ async function main() {
       await clientPage.locator('#inviteStatus[data-state="ok"]').waitFor();
       assert.match(await clientPage.locator("#inviteStatus").innerText(), /Enlace válido/);
       const coverImage = clientPage.locator("img.cover");
-      assert.equal(await coverImage.getAttribute("src"), "images/portada.png");
-      assert.match(await coverImage.getAttribute("alt"), /ría de Ferrol/);
+      assert.equal(await coverImage.getAttribute("src"), "images/portada.png?v=2");
+      assert.match(await coverImage.getAttribute("alt"), /puerto de Mugardos al atardecer/);
       assert.equal(
         await coverImage.evaluate((image) => image.complete && image.naturalWidth > 0),
         true,

@@ -326,4 +326,4 @@ En local, `public/config.js` detecta `localhost`/`127.0.0.1` y usa `http://127.0
 - El envío por WhatsApp es manual: crear el enlace, copiar el mensaje y pulsarlo en WhatsApp. No se usa la API de WhatsApp Business ni tiene coste de API.
 - Los planes gratuitos de Cloudflare, Resend o Brevo pueden cambiar sus límites. Para un alojamiento pequeño suelen ser suficientes; para un volumen alto, revisa los límites vigentes.
 - GitHub Pages no protege con contraseña el HTML del panel; la protección real está en la API del Worker y en el cifrado de los datos.
-- La portada es una fotografía de la ría (`public/images/portada.png`, 2048 × 1152). Para cambiarla, usa una imagen horizontal y actualiza `src` y `alt` en `public/index.html`.
+- La portada es una fotografía panorámica del puerto de Mugardos al atardecer (`public/images/portada.png`, 1060 × 337). Para cambiarla, usa una imagen horizontal y actualiza `src` y `alt` en `public/index.html`.
