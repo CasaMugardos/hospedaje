@@ -480,7 +480,7 @@ async function main() {
       await privacyPage.goto(`${PUBLIC_URL}/privacidad.html`, { waitUntil: "networkidle" });
       assert.equal(await privacyPage.locator("h1").innerText(), "Información de privacidad");
       const privacyText = await privacyPage.locator("body").innerText();
-      assert.match(privacyText, /Dolores Fernández Carteje/);
+      assert.match(privacyText, /Dolores Fernández Cartelle/);
       assert.match(privacyText, /76377839Z/);
       assert.match(privacyText, /Calle Pixigo, 5-7, 15620 Mugardos, A Coruña/);
       assert.match(privacyText, /kioskeiro@gmail\.com/);
