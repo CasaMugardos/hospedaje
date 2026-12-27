@@ -62,7 +62,7 @@ public/                       ← esto es lo único que se publica en GitHub Pag
   privacidad.html             política de privacidad
   config.js                   URL pública del Worker (sin secretos)
   assets/                     CSS y JavaScript del formulario y del panel
-  images/mugardos-ria.svg     ilustración provisional de portada
+  images/portada.png          fotografía de portada del formulario
   favicon.svg
 worker/                       ← backend que se despliega en Cloudflare
   src/index.js                API, seguridad, cifrado y correo
@@ -322,8 +322,8 @@ En local, `public/config.js` detecta `localhost`/`127.0.0.1` y usa `http://127.0
 
 ## Límites y notas
 
-- No se ha desplegado nada en GitHub ni en Cloudflare, y no se ha enviado ningún correo real. Hace falta crear las cuentas y ejecutar los pasos.
+- El despliegue actual está activo; si recreas el proyecto desde cero, necesitarás tus propias cuentas y claves.
 - El envío por WhatsApp es manual: crear el enlace, copiar el mensaje y pulsarlo en WhatsApp. No se usa la API de WhatsApp Business ni tiene coste de API.
 - Los planes gratuitos de Cloudflare, Resend o Brevo pueden cambiar sus límites. Para un alojamiento pequeño suelen ser suficientes; para un volumen alto, revisa los límites vigentes.
 - GitHub Pages no protege con contraseña el HTML del panel; la protección real está en la API del Worker y en el cifrado de los datos.
-- La portada actual es una ilustración provisional (`public/images/mugardos-ria.svg`). Puedes sustituirla por una foto propia.
+- La portada es una fotografía de la ría (`public/images/portada.png`, 2048 × 1152). Para cambiarla, usa una imagen horizontal y actualiza `src` y `alt` en `public/index.html`.

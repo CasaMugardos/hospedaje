@@ -371,6 +371,13 @@ async function main() {
       await clientPage.goto(inviteLink, { waitUntil: "networkidle" });
       await clientPage.locator('#inviteStatus[data-state="ok"]').waitFor();
       assert.match(await clientPage.locator("#inviteStatus").innerText(), /Enlace válido/);
+      const coverImage = clientPage.locator("img.cover");
+      assert.equal(await coverImage.getAttribute("src"), "images/portada.png");
+      assert.match(await coverImage.getAttribute("alt"), /ría de Ferrol/);
+      assert.equal(
+        await coverImage.evaluate((image) => image.complete && image.naturalWidth > 0),
+        true,
+      );
       assert.equal(await clientPage.locator("#travelerCount").isDisabled(), false);
       assert.equal(await clientPage.locator("#startButton").isDisabled(), false);
 
