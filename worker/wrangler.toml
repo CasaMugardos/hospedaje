@@ -11,7 +11,7 @@ workers_dev = true
 binding = "DB"
 database_name = "casa-mugardos-checkin"
 # Sustituir por el database_id que devuelve: wrangler d1 create casa-mugardos-checkin
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "63382a97-1a68-421f-b577-7d65dc906150"
 migrations_dir = "migrations"
 
 [triggers]
