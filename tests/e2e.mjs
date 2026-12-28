@@ -371,6 +371,16 @@ async function main() {
       await clientPage.goto(inviteLink, { waitUntil: "networkidle" });
       await clientPage.locator('#inviteStatus[data-state="ok"]').waitFor();
       assert.match(await clientPage.locator("#inviteStatus").innerText(), /Enlace válido/);
+      assert.equal(
+        await clientPage.evaluate(() => getComputedStyle(document.body).backgroundColor),
+        "rgb(245, 237, 227)",
+      );
+      assert.equal(
+        await clientPage.locator("#welcomePage .submit-row").evaluate(
+          (element) => getComputedStyle(element).backgroundColor,
+        ),
+        "rgb(245, 237, 227)",
+      );
       const coverImage = clientPage.locator("img.cover");
       assert.equal(await coverImage.getAttribute("src"), "images/portada.jpeg?v=3");
       assert.match(await coverImage.getAttribute("alt"), /puerto de Mugardos en un día soleado/);
@@ -503,6 +513,10 @@ async function main() {
       assert.equal(await privacyPage.locator(".draft-note").count(), 0);
       assert.equal(privacyText.includes("Borrador pendiente de completar"), false);
       assert.equal(privacyText.includes("["), false);
+      assert.equal(
+        await privacyPage.evaluate(() => getComputedStyle(document.body).backgroundColor),
+        "rgb(255, 255, 255)",
+      );
     });
 
     await step("Sin errores de JavaScript ni incumplimientos de CSP en el navegador", async () => {

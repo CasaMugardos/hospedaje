@@ -9,16 +9,34 @@
   --error-bg: #fdeeee;
   --ok: #22612c;
   --ok-bg: #eef7ef;
+  --page-bg: #fff;
+  --surface: #f5f5f5;
+  --surface-hover: #e4e4e4;
+  --consent-bg: #f7f7f7;
+  --input-bg: rgba(255,255,255,.5);
+  --placeholder: #bfbfbf;
+  --sticky-bg: #fff;
 }
 
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page-bg);
   color: var(--ink);
   font: 16px/1.5 Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+body.checkin-page {
+  --page-bg: #f5ede3;
+  --muted: #6b5f52;
+  --line: #e4d7c7;
+  --surface: #eee4d7;
+  --surface-hover: #e4d6c5;
+  --consent-bg: #efe5d8;
+  --input-bg: rgba(255,253,249,.82);
+  --placeholder: #7c6f62;
+  --sticky-bg: #f5ede3;
 }
 .cover {
   display: block;
@@ -64,12 +82,12 @@ input, select {
   border: 0;
   border-radius: 8px;
   outline: none;
-  background: rgba(255,255,255,.5);
+  background: var(--input-bg);
   box-shadow: rgba(0,0,0,.12) 0 1px 1px, rgba(74,74,74,.16) 0 0 0 1px, rgba(74,74,74,.08) 0 2px 5px;
   color: var(--ink);
   font: inherit;
 }
-input::placeholder { color: #bfbfbf; }
+input::placeholder { color: var(--placeholder); }
 input:focus, select:focus { box-shadow: rgba(202,75,191,.36) 0 0 0 4px, rgba(74,74,74,.16) 0 0 0 1px; }
 input[aria-invalid="true"] { box-shadow: #b20110 0 0 0 2px; }
 input:disabled, select:disabled { opacity: .65; cursor: not-allowed; }
@@ -85,7 +103,7 @@ input:disabled, select:disabled { opacity: .65; cursor: not-allowed; }
   min-height: 36px;
   padding: 6px 12px;
   border-radius: 7px;
-  background: #f5f5f5;
+  background: var(--surface);
   cursor: pointer;
 }
 .sex-option input { width: 16px; min-height: 16px; padding: 0; box-shadow: none; accent-color: var(--accent); }
@@ -104,8 +122,8 @@ button {
 }
 button:hover { background: #37352f; }
 button:focus-visible { outline: 4px solid rgba(202,75,191,.36); }
-button.secondary { background: #f1f1f1; color: var(--ink); }
-button.secondary:hover { background: #e4e4e4; }
+button.secondary { background: var(--surface); color: var(--ink); }
+button.secondary:hover { background: var(--surface-hover); }
 button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; cursor: not-allowed; }
 .thank-you { font-size: 20px; font-weight: 600; line-height: 1.5; }
 .thank-you p { margin: 0 0 16px; }
@@ -116,7 +134,7 @@ button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; curso
   margin: 0 0 22px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: #f5f5f5;
+  background: var(--surface);
   color: #555;
   font-size: 14px;
   line-height: 1.45;
@@ -131,7 +149,7 @@ button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; curso
   margin: 20px 0 0;
   padding: 12px 14px;
   border-radius: 8px;
-  background: #f7f7f7;
+  background: var(--consent-bg);
   font-size: 14px;
   line-height: 1.45;
   cursor: pointer;
@@ -179,6 +197,6 @@ button:disabled, button:disabled:hover { background: #b9b9b9; color: #fff; curso
   h1 { margin-bottom: 30px; font-size: 32px; }
   .welcome { font-size: 18px; }
   .columns { grid-template-columns: 1fr; gap: 0; }
-  .submit-row { position: sticky; bottom: 0; padding: 10px 0; background: #fff; }
+  .submit-row { position: sticky; bottom: 0; padding: 10px 0; background: var(--sticky-bg); }
   .legal h1 { font-size: 29px; }
 }
