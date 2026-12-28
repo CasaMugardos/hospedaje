@@ -159,8 +159,8 @@
         "</div>" +
         '<div class="columns">' +
           '<div class="question">' +
-            '<p class="question-label"><label for="guestNationality">Nacionalidad <span class="required">*</span></label></p>' +
-            '<input id="guestNationality" name="nationality" placeholder="Nacionalidad" autocomplete="off" required>' +
+            '<p class="question-label"><label for="guestNationality">Nacionalidad (país) <span class="required">*</span></label></p>' +
+            '<input id="guestNationality" name="nationality" placeholder="Nacionalidad (país)" autocomplete="off" required>' +
           "</div>" +
           '<div aria-hidden="true"></div>' +
         "</div>" +
@@ -189,7 +189,7 @@
         "</div>" +
         '<div class="question">' +
           '<p class="question-label"><label for="guestSupport">Soporte del documento <span class="required">*</span></label></p>' +
-          '<input id="guestSupport" name="support" placeholder="Ej.: DNI, pasaporte" autocomplete="off" required>' +
+          '<input id="guestSupport" name="support" autocomplete="off" required>' +
         "</div>" +
         '<div class="question">' +
           '<p class="question-label"><label for="guestPhone">Teléfono <span class="required">*</span></label></p>' +

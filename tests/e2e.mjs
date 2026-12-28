@@ -386,6 +386,15 @@ async function main() {
       await clientPage.click("#startButton");
       await clientPage.locator("#travelerPage.active").waitFor();
       assert.equal(await clientPage.locator("#travelerPage h1").innerText(), "Viajero 1");
+      assert.match(
+        await clientPage.locator('label[for="guestNationality"]').innerText(),
+        /Nacionalidad \(país\)/,
+      );
+      assert.equal(
+        await clientPage.getAttribute("#guestNationality", "placeholder"),
+        "Nacionalidad (país)",
+      );
+      assert.equal(await clientPage.getAttribute("#guestSupport", "placeholder"), null);
 
       await fillGuest(clientPage, guestOne);
       await clientPage.click("#nextButton");
