@@ -466,6 +466,10 @@ async function main() {
       assert.match(detailsText, /Luis/);
       assert.match(detailsText, /X1234567L/);
       assert.match(detailsText, /Calle Mayor 1/);
+      assert.match(detailsText, /10 de mayo de 1990/);
+      assert.match(detailsText, /23 de noviembre de 1985/);
+      assert.equal(detailsText.includes("1990-05-10"), false);
+      assert.equal(detailsText.includes("1985-11-23"), false);
       assert.equal(await item.getByRole("button", { name: "Reintentar aviso" }).count(), 0);
 
       await adminPage.screenshot({ path: path.join(screenshotsDirectory, "admin-panel.png"), fullPage: true });

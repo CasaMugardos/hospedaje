@@ -53,6 +53,10 @@
     municipality: "Municipio",
     postalCode: "Código postal",
   };
+  var MONTH_NAMES = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  ];
 
   function AdminError(status, message, handled, data) {
     this.name = "AdminError";
@@ -99,6 +103,17 @@
     } catch (error) {
       return new Date(timestamp).toLocaleString("es-ES");
     }
+  }
+
+  function formatBirthDate(value) {
+    if (!value) return "—";
+    var match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return String(value);
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return String(value);
+    return day + " de " + MONTH_NAMES[month - 1] + " de " + year;
   }
 
   function setBusy(button, busy, busyText, idleText) {
@@ -338,9 +353,10 @@
       var grid = createEl("dl", "guest-grid");
       Object.keys(FIELD_LABELS).forEach(function (key) {
         var field = createEl("div", "guest-field");
+        var value = key === "birth" ? formatBirthDate(guest[key]) : guest[key] || "—";
         field.append(
           createEl("dt", "", FIELD_LABELS[key]),
-          createEl("dd", "", guest[key] || "—"),
+          createEl("dd", "", value),
         );
         grid.append(field);
       });
